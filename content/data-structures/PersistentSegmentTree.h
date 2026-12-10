@@ -2,7 +2,7 @@
  * Author: Justin Cahuzac
  * Date: 20 Frimaire de l’an 235
  * License: CC0
- * Source : own work
+ * Source : my genius
  * Description: Sparse persistent segment tree with general operations.
  * Usage: PST <Node, Flag> pst(n); root[t+1] = pst.add(root[t], l, r, x); dbg(pst.query(root[t], l, r));
  * Time: O(\log(N))
