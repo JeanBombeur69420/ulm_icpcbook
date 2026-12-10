@@ -15,14 +15,12 @@ struct DominatorTree {
   int n, sz = 0;
   vi dfn, pre, pt, semi, dsu, idom, best;
   vvi dom;
-
   DominatorTree(const vvi &g, ll source)
       : n(g.size()), dfn(n, -1), pre(n), pt(n), semi(n), dsu(n), idom(n),
         best(n), dom(n) {
     vvi ginv(n);
     rep(i, 0, n) {
-      for (ll j : g[i])
-        ginv[j].push_back(i);
+      for (ll j : g[i]) ginv[j].push_back(i);
       dsu[i] = best[i] = semi[i] = i;
     }
     dfs(source, g);
@@ -30,50 +28,39 @@ struct DominatorTree {
     tarjan(ginv, mydom);
     rep(i, 0, sz) for (ll d : mydom[i]) dom[pt[i]].push_back(pt[d]);
   }
-
   ll get(ll x) {
-    if (x == dsu[x])
-      return x;
+    if (x == dsu[x]) return x;
     ll y = get(dsu[x]);
     if (semi[best[x]] > semi[best[dsu[x]]])
       best[x] = best[dsu[x]];
     return dsu[x] = y;
   }
-
   void dfs(ll u, const vvi &succ) {
-    dfn[u] = sz;
-    pt[sz++] = u;
+    dfn[u] = sz; pt[sz++] = u;
     for (ll v : succ[u])
       if (dfn[v] < 0) {
-        dfs(v, succ);
-        pre[dfn[v]] = dfn[u];
+        dfs(v, succ); pre[dfn[v]] = dfn[u];
       }
   }
-
   void tarjan(const vvi &pred, vvi &dom) {
     for (int j = sz - 1; j >= 1; --j) {
       ll u = pt[j];
       for (ll tv : pred[u])
         if (dfn[tv] >= 0) {
-          ll v = dfn[tv];
-          get(v);
-          if (semi[best[v]] < semi[j])
-            semi[j] = semi[best[v]];
+          ll v = dfn[tv]; get(v);
+          if (semi[best[v]] < semi[j]) semi[j] = semi[best[v]];
         }
       dom[semi[j]].push_back(j);
       ll x = dsu[j] = pre[j];
       for (ll z : dom[x]) {
         get(z);
-        if (semi[best[z]] < x)
-          idom[z] = best[z];
-        else
-          idom[z] = x;
+        if (semi[best[z]] < x) idom[z] = best[z];
+        else idom[z] = x;
       }
       dom[x].clear();
     }
     rep(i, 1, sz) {
-      if (semi[i] != idom[i])
-        idom[i] = idom[idom[i]];
+      if (semi[i] != idom[i]) idom[i] = idom[idom[i]];
       dom[idom[i]].push_back(i);
     }
   }
