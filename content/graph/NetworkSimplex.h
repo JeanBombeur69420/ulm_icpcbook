@@ -17,53 +17,40 @@
 
 template <class Flow, class Cost> struct NetworkSimplex {
   struct Edge {
-    int nxt, to;
-    Flow cap;
-    Cost cost;
+    int nxt, to; Flow cap; Cost cost;
   };
   vector<Edge> edges;
   vector<int> head, fa, fe, mark, cyc;
   vector<Cost> dual;
   int ti;
-
   NetworkSimplex(int n)
       : head(n, 0), fa(n), fe(n), mark(n), cyc(n + 1), dual(n), ti(0) {
-    edges.push_back({0, 0, 0, 0});
-    edges.push_back({0, 0, 0, 0});
+    rep (i, 0, 2) edges.push_back({0, 0, 0, 0});
   }
-
   int addEdge(int u, int v, Flow cap, Cost cost) {
     assert(edges.size() % 2 == 0 && cap >= 0);
     int e = edges.size();
-    edges.push_back({head[u], v, cap, cost});
-    head[u] = e;
-    edges.push_back({head[v], u, 0, -cost});
-    head[v] = e + 1;
+    edges.push_back({head[u], v, cap, cost}); head[u] = e;
+    edges.push_back({head[v], u, 0, -cost}); head[v] = e + 1;
     return e;
   }
-
   void initTree(int x) {
     mark[x] = 1;
     for (int i = head[x]; i; i = edges[i].nxt) {
       int v = edges[i].to;
       if (!mark[v] and edges[i].cap) {
-        fa[v] = x, fe[v] = i;
-        initTree(v);
+        fa[v] = x, fe[v] = i; initTree(v);
       }
     }
   }
-
   int phi(int x) {
     if (mark[x] == ti) return dual[x];
     return mark[x] = ti, dual[x] = phi(fa[x]) - edges[fe[x]].cost;
   }
-
   void pushFlow(int e, Cost &cost) {
-    int pen = edges[e ^ 1].to, lca = edges[e].to;
-    ti++;
+    int pen = edges[e ^ 1].to, lca = edges[e].to; ti++;
     while (pen) mark[pen] = ti, pen = fa[pen];
     while (mark[lca] != ti) mark[lca] = ti, lca = fa[lca];
-
     int e2 = 0, f = edges[e].cap, path = 2, clen = 0;
     for (int i = edges[e ^ 1].to; i != lca; i = fa[i]) {
       cyc[++clen] = fe[i];
@@ -76,33 +63,26 @@ template <class Flow, class Cost> struct NetworkSimplex {
         f = edges[fe[e2 = i] ^ (path = 1)].cap;
     }
     cyc[++clen] = e;
-
     for (int i = 1; i <= clen; ++i) {
       edges[cyc[i]].cap -= f, edges[cyc[i] ^ 1].cap += f;
       cost += edges[cyc[i]].cost * f;
     }
     if (path == 2)  return;
-
     int laste = e ^ path, last = edges[laste].to, cur = edges[laste ^ 1].to;
     while (last != e2) {
-      mark[cur]--;
-      laste ^= 1;
-      swap(laste, fe[cur]);
+      mark[cur]--; laste ^= 1; swap(laste, fe[cur]);
       swap(last, fa[cur]); swap(last, cur);
     }
   }
-
   Cost compute() {
-    Cost cost = 0;
-    initTree(0);
+    Cost cost = 0; initTree(0);
     mark[0] = ti = 2, fa[0] = cost = 0;
     int ncnt = edges.size() - 1;
     for (int i = 2, pre = ncnt; i != pre; i = i == ncnt ? 2 : i + 1)
       if (edges[i].cap and edges[i].cost < phi(edges[i ^ 1].to) - phi(edges[i].to))
         pushFlow(pre = i, cost);
     ++ti;
-    for (int u = 0; u < (int)dual.size(); ++u)
-      phi(u);
+    for (int u = 0; u < (int)dual.size(); ++u) phi(u);
     return cost;
   }
 };
