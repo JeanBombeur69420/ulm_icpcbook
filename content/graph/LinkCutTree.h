@@ -84,6 +84,7 @@ struct LinkCut : SplayTree {
         access(u);
         int ret = access(v); return T[u].p ? ret : 0;
     }
+    bool connected(int u, int v) { return lca(u, v); }
     // subtree aggregate for u when footed at v
     int subTree(int u, int v) {
         ++u, ++v; reroot(v); access(u); return T[u].vir + T[u].self;
