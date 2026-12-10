@@ -2,7 +2,7 @@
  * Author: Justin Cahuzac
  * Date: 20 Frimaire de l’an 235
  * License: CC0
- * Source : own work
+ * Source : my genius
  * Description: Sparse persistent Li-Chao Tree. You can add a Line on range [l, r[ and query the maximum line at point x.
      Supports any Line object as long as l1 - l2 changes sign at most once.
  * Usage: Li_Chao <Line, ll> li_chao(n); root[t+1] = li_chao.add(root[t], Line(...), l, r); dbg(li_chao.query(root[t], x));
