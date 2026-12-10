@@ -1,41 +1,63 @@
 /**
- * Author: Yann Viegas
- * Date: 27 brumaire an 234
+ * Author: Justin Cahuzac
+ * Date: 20 Frimaire de l’an 235
  * License: CC0
- * Source: whatever
- * Description: Container where you can add lines of the form kx+m, and query maximum values at points x.
- *  Useful for dynamic programming (``convex hull trick''). Generalises to other families of curves such as qudratics.
- * Time: O(\log N)
- * Status: tested on Euro (pb france IOI)
+ * Source : own work
+ * Description: Sparse persistent Li-Chao Tree. You can add a Line on range [l, r[ and query the maximum line at point x.
+     Supports any Line object as long as l1 - l2 changes sign at most once.
+ * Usage: Li_Chao <Line, ll> li_chao(n); root[t+1] = li_chao.add(root[t], Line(...), l, r); dbg(li_chao.query(root[t], x));
+ * Time: O(\log(N)) for insertion on the full range, O(\log^2(N)) for insertion with given l, r
+ * Status: stress-tested
  */
 #pragma once
 
-const int TREE_SIZE = (1 << 16);
 struct Line {
-    int m, p;
-    Line (int mV = -1e12, int pV = -1e12) { m = mV, p = pV; }
-    int calc(int x) {
-        return m * x + p;
+    ll m, p; Line(ll M = 0, ll P = 0) : m(M), p(P) {}
+    ll eval(const ll &x) const { return m * x + p; }
+};
+template <typename T, typename Q>
+struct Li_Chao {
+    ll n;
+    vector <tuple <T, int, int>> t;
+    Li_Chao(ll N) : n(1ll << (64 - __builtin_clzll(N))), t(1) { t.reserve(512); }
+    void resize() { //  always call before copy
+        if (sz(t) * 2 > (int)t.capacity())
+            t.reserve(2 * t.capacity());
     }
-} tree[2 * TREE_SIZE + 42];
-
-void insertLine(int node, int left, int right, Line newLine) {
-    int mid = (left + right) / 2;
-    bool bigLeft = (newLine.calc(left) > tree[node].calc(left));
-    bool bigMid = (newLine.calc(mid) > tree[node].calc(mid));
-    if (bigMid)
-        swap(tree[node], newLine);
-    if (right == left)
-        return;
-    if (bigLeft != bigMid)
-        insertLine(2 * node, left, mid, newLine);
-    else
-        insertLine(2 * node + 1, mid + 1, right, newLine);
-}
-int getMax(int node, int left, int right, int idx) {
-    if (right == left) return tree[node].calc(idx);
-    int mid = (left + right) / 2;
-    if (idx <= mid)
-        return max(getMax(2 * node, left, mid, idx), tree[node].calc(idx));
-    return max(getMax(2 * node + 1, mid + 1, right, idx), tree[node].calc(idx));
-}
+    int copy(int &u) {
+        //  add this if you don't need persistence
+        //  if (u) return u;
+        t.push_back(t[u]);
+        return u = sz(t) - 1;
+    }
+    void update(int u, ll l, ll r, ll ql, ll qr, T upd) {
+        if (r <= ql || qr <= l) return;
+        ll m = (l + r) / 2;
+        auto &[v, lc, rc] = t[u];
+        if (ql <= l && r <= qr) {
+            if (upd.eval(m) > v.eval(m)) swap(upd, v);
+            if (l == m) return;
+            if (upd.eval(l) > v.eval(l)) update(copy(lc), l, m, ql, qr, upd);
+            else update(copy(rc), m, r, ql, qr, upd);
+            return;
+        }
+        update(copy(lc), l, m, ql, qr, upd);
+        update(copy(rc), m, r, ql, qr, upd);
+    }
+    Q query(int u, ll l, ll r, ll x) {
+        int m = (l + r) / 2;
+        auto [v, lc, rc] = t[u];
+        Q cur = v.eval(x);
+        if (l == m) return cur;
+        if (x < m) return max(cur, query(lc, l, m, x));
+        else return max(cur, query(rc, m, r, x));
+    }
+    int add(int u, T upd, ll l = 0, ll r = 1e9) {
+        resize();
+        update(copy(u), 0, n, l, r, upd);
+        return u;
+    }
+    Q query(int u, ll x) {
+        return query(u, 0, n, x);
+    }
+};
