@@ -6,6 +6,8 @@
 using namespace std;
 
 string to_string(string s) { return s; }
+string to_string(bool b) { return b ? "YES" : "NO"; }
+string to_string(char c) { return (string)"" + c; }
 template <typename T> string to_string(T v);
 template <typename T, typename Q> string to_string(pair <T, Q> v) {
     return "(" + to_string(v.first) + ", " + to_string(v.second) + ")";
