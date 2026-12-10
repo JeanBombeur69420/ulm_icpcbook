@@ -33,7 +33,7 @@ template <class Flow, class Cost> struct NetworkSimplex {
   }
 
   int addEdge(int u, int v, Flow cap, Cost cost) {
-    assert(edges.size() % 2 == 0);
+    assert(edges.size() % 2 == 0 && cap >= 0);
     int e = edges.size();
     edges.push_back({head[u], v, cap, cost});
     head[u] = e;
