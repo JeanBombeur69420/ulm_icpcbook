@@ -52,7 +52,7 @@ struct Li_Chao {
         if (x < m) return max(cur, query(lc, l, m, x));
         else return max(cur, query(rc, m, r, x));
     }
-    int add(int u, T upd, ll l = 0, ll r = 1e9) {
+    int add(int u, T upd, ll l = 0, ll r = LLONG_MAX) {
         resize();
         update(copy(u), 0, n, l, r, upd);
         return u;
