@@ -3,7 +3,7 @@
  * Date: 20 Frimaire de l’an 235
  * License: CC0
  * Source : own work
- * Description: Returns values {x_1 = 1, ..., x_n} such that floor(n/x) is constant exactly on the ranges ]x_i, x_{i + 1}]
+ * Description: Returns values $\{x_1 = 1, ..., x_n\}$ such that $\lfloor n/k \rfloor$ is constant exactly on the ranges $]x_i, x_{i + 1}]$
  * Usage: harmonic_split(6); // {1, 2, 3, 6}
  * Time: O(\sqrt{N})
  * Status: stress-tested
