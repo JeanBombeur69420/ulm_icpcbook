@@ -3,7 +3,7 @@
  * Date: 20 Frimaire de l’an 235
  * License: CC0
  * Source : own work
- * Description: Powerful 2^64 -> 2^64 hashing
+ * Description: Powerful $2^{64} \to 2^{64}$ hashing
  * Time: O(1)
  */
 
