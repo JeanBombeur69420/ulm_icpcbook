@@ -38,12 +38,12 @@ struct SuffixArray {
 		rep(i,1,n) rank[sa[i]] = i;
 		for (int i = 0, j; i < n - 1; lcp[rank[i++]] = k)
 			for (k && k--, j = sa[rank[i] - 1];
-					s[i + k] == s[j + k]; k++);
-        LCP = RMQ(lcp);
+				s[i + k] == s[j + k]; k++);
+		LCP = RMQ(lcp);
 	}
-    int get_lcp(int i, int j) {
-        int si = rank[i] + 1, sj = rank[j] + 1;
-        if (si > sj) swap(si, sj);
-        return si == sj ? sz(sa) - 1 - i : LCP.query(si, sj);
-    }
+	int get_lcp(int i, int j) {
+		int si = rank[i] + 1, sj = rank[j] + 1;
+		if (si > sj) swap(si, sj);
+		return si == sj ? sz(sa) - 1 - i : LCP.query(si, sj);
+	}
 };
