@@ -3,6 +3,7 @@
 \section{Modular arithmetic}
 %	\kactlimport{ModularArithmetic.h}
 	\kactlimport{ModInverse.h}
+	\kactlimport{GeneralModInv.h}
 %	\kactlimport{ModPow.h}
 	\kactlimport{ModLog.h}
 	\kactlimport{ModSum.h}
@@ -29,6 +30,7 @@
 %\kactlimport{phiFunction.h}
 
 \section{Fractions}
+	\kactlimport{HarmonicSplit.h}
 	\kactlimport{ContinuedFractions.h}
 	\kactlimport{FracBinarySearch.h}
 
@@ -41,6 +43,9 @@
 	$p=962592769$ is such that $2^{21} \mid p-1$, which may be useful. For hashing
 	use 970592641 (31-bit number), 31443539979727 (45-bit), 3006703054056749
 	(52-bit). There are 78498 primes less than 1\,000\,000.
+	Nice primes : $269, 569, 769, 86969, 1696969, 269696969, 769696969$, \\
+	$56969696969, 1696969696969, 269696969696969, 869696969696969$, \\
+	$16969696969696969, 76969696969696969$
 
 	Primitive roots exist modulo any prime power $p^a$, except for $p = 2, a > 2$, and there are $\phi(\phi(p^a))$ many.
 	For $p = 2, a > 2$, the group $\mathbb Z_{2^a}^\times$ is instead isomorphic to $\mathbb Z_2 \times \mathbb Z_{2^{a-2}}$.
