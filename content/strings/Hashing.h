@@ -10,7 +10,7 @@
  */
 
 #pragma once
-template <ll MOD = (119 << 23 | 1)> struct Hash {
+template <ll MOD = 769696969> struct Hash {
     vector <ll> h, p;
     Hash(string s, ll P = 257) : h(sz(s) + 1), p(sz(s) + 1, 1) {
         rep(i, 0, sz(s))
