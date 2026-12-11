@@ -2,7 +2,8 @@
  * Author: Justin Cahuzac
  * Date: 20 Frimaire de l’an 235
  * License: CC0
- * Description: Way to overload the comparison T < Q in a set <T> where the comparator is a local lambda
+ * Source : own work
+ * Description: Smart way to overload the comparison T < Q in a set <T> where the comparator is a local lambda
  * Time: O(\log{N})
  * Status: stress-tested
  */
