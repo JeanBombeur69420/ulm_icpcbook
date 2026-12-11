@@ -40,8 +40,6 @@ using ll = long long;
 using pii = pair <int, int>;
 using vi = vector <int>;
 
-//  <|°_°|>
-
 //  Premier Empire
 
 signed main() {
@@ -68,8 +66,8 @@ When you're stuck
     Search the book for algorithms
     Code the bruteforce to make claims
     Skip the problem
-    Think of Napoléon Bonaparte
-    Impossible n'est pas français !
+    Think of Napoleon Bonaparte
+    Impossible n'est pas francais !
     Remember the setter is not smarter than you
     Remember the problem is trivial
     jmp When you're stuck
